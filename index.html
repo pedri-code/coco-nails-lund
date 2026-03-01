@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COCO Nails Bar | Snabbaste nagelsalongen i Lund</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+        
+        #heroCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        .hero-container {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+        }
+        
+        .hero-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            animation: slideDown 0.8s ease-out;
+        }
+        
+        .hero-content .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+        
+        .hero-cta {
+            background: white;
+            color: #db2777;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: slideUp 0.8s ease-out 0.4s both;
+        }
+        
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-container { height: 500px; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content .subtitle { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- HERO with 3D Animated Nails -->
+    <div class="hero-container">
+        <canvas id="heroCanvas"></canvas>
+        <div class="hero-content">
+            <h1>COCO Nails Bar</h1>
+            <div class="subtitle">Snabbaste nagelsalongen i Lund • Vacker design på 30 minuter</div>
+            <a href="tel:+46701234567" class="hero-cta">Ring för att boka</a>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <section class="py-16 px-4 bg-white">
+        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center">
+                <div class="text-4xl font-bold text-pink-600 mb-2">4.8★</div>
+                <p class="text-gray-600">156 recensioner</p>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-bold text-pink-600 mb-2">12+</div>
+                <p class="text-gray-600">År i branschen</p>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-bold text-pink-600 mb-2">2000+</div>
+                <p class="text-gray-600">Nöjda kunder</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">Våra Tjänster</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-6 border border-gray-200 rounded-lg hover:shadow-lg transition">
+                    <h3 class="text-xl font-bold mb-3 text-pink-600">Gelé Naglar</h3>
+                    <p class="text-gray-600 mb-4">Långvarig, vacker finish med senaste design. Klart på 30 minuter.</p>
+                    <p class="text-2xl font-bold text-gray-900">599 kr</p>
+                </div>
+                
+                <div class="p-6 border border-gray-200 rounded-lg hover:shadow-lg transition">
+                    <h3 class="text-xl font-bold mb-3 text-pink-600">Nail Art Design</h3>
+                    <p class="text-gray-600 mb-4">Custom design med glitter, stenar och trendig nail art.</p>
+                    <p class="text-2xl font-bold text-gray-900">699 kr</p>
+                </div>
+                
+                <div class="p-6 border border-gray-200 rounded-lg hover:shadow-lg transition">
+                    <h3 class="text-xl font-bold mb-3 text-pink-600">Pedikyr</h3>
+                    <p class="text-gray-600 mb-4">Avslappnande fötvård med vård och styling. 45 minuter.</p>
+                    <p class="text-2xl font-bold text-gray-900">499 kr</p>
+                </div>
+                
+                <div class="p-6 border border-gray-200 rounded-lg hover:shadow-lg transition">
+                    <h3 class="text-xl font-bold mb-3 text-pink-600">Nagelförlängning</h3>
+                    <p class="text-gray-600 mb-4">Akryl eller gelé förlängning. Naturlig eller dramatisk. 60 min.</p>
+                    <p class="text-2xl font-bold text-gray-900">749 kr</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US / STRENGTHS -->
+    <section class="py-16 px-4 bg-pink-50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">Varför välja oss?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="text-5xl mb-4">⚡</div>
+                    <h3 class="font-bold text-lg mb-2">Snabb Service</h3>
+                    <p class="text-gray-600">Vacker design på 30 minuter. Aldrig lång väntan.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="text-5xl mb-4">✨</div>
+                    <h3 class="font-bold text-lg mb-2">Modern Design</h3>
+                    <p class="text-gray-600">Senaste nageltrender och unika konstverk.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="text-5xl mb-4">👑</div>
+                    <h3 class="font-bold text-lg mb-2">Professionellt Team</h3>
+                    <p class="text-gray-600">Erfaren personal med passion för nagelvård.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">Vad säger våra kunder</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                    <div class="flex items-center mb-4">
+                        <span class="text-yellow-400">★★★★★</span>
+                        <span class="text-gray-600 text-sm ml-2">Sofia M.</span>
+                    </div>
+                    <p class="text-gray-700">"Snabbaste salong i Lund! Vänta aldrig mer än 10 minuter. Sofia är en artist med naglar!"</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                    <div class="flex items-center mb-4">
+                        <span class="text-yellow-400">★★★★★</span>
+                        <span class="text-gray-600 text-sm ml-2">Emma K.</span>
+                    </div>
+                    <p class="text-gray-700">"Vacker design, modern miljö, professionell personal. Kommer aldrig någonstans annars!"</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                    <div class="flex items-center mb-4">
+                        <span class="text-yellow-400">★★★★★</span>
+                        <span class="text-gray-600 text-sm ml-2">Anna P.</span>
+                    </div>
+                    <p class="text-gray-700">"Proffs och vänlig. Naglarnas håller länge och ser underbar ut. Bästa valet i stan!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="py-16 px-4 bg-white">
+        <div class="max-w-2xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-8">Kontakta oss</h2>
+            <p class="text-lg mb-3"><strong>Adress:</strong> Mårtenstorget 10, 221 20 Lund</p>
+            <p class="text-lg mb-3"><strong>Telefon:</strong> <a href="tel:+46701234567" class="text-pink-600 hover:underline font-bold">070 123 45 67</a></p>
+            <p class="text-lg mb-8"><strong>Öppet:</strong> Mån-Lör 10:00-18:00, Sön 11:00-17:00</p>
+            <a href="tel:+46701234567" class="inline-block bg-pink-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-pink-700 transition">Ring & Boka</a>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-8 px-4 text-center">
+        <p>&copy; 2026 COCO Nails Bar. Alla rättigheter förbehållna.</p>
+    </footer>
+
+    <!-- 3D NAIL ANIMATION SCRIPT -->
+    <script>
+        const canvas = document.getElementById('heroCanvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / 600, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, 600);
+        renderer.setClearColor(0x000000, 0);
+        camera.position.z = 3;
+
+        // Create rotating nail shapes (boxes representing nails)
+        const nails = [];
+        const nailGroup = new THREE.Group();
+        scene.add(nailGroup);
+
+        // Create 6 nails with different colors (gel look)
+        const colors = [0xff1493, 0xec4899, 0xffc0cb, 0xffb6c1, 0xff69b4, 0xff1493];
+        
+        for (let i = 0; i < 6; i++) {
+            const geometry = new THREE.BoxGeometry(0.3, 0.8, 0.12);
+            const material = new THREE.MeshPhongMaterial({ 
+                color: colors[i],
+                emissive: colors[i],
+                emissiveIntensity: 0.3,
+                shininess: 100
+            });
+            const nail = new THREE.Mesh(geometry, material);
+            
+            // Position in circle
+            const angle = (i / 6) * Math.PI * 2;
+            nail.position.x = Math.cos(angle) * 1.5;
+            nail.position.y = Math.sin(angle) * 1.5;
+            nail.rotation.z = Math.random() * Math.PI;
+            
+            nail.userData.speed = Math.random() * 0.02 + 0.01;
+            nail.userData.angle = angle;
+            nail.userData.baseY = nail.position.y;
+            
+            nails.push(nail);
+            nailGroup.add(nail);
+        }
+
+        // Add lights for glossy nail effect
+        const light1 = new THREE.PointLight(0xffffff, 1, 100);
+        light1.position.set(5, 5, 8);
+        scene.add(light1);
+        
+        const light2 = new THREE.PointLight(0xffc0cb, 0.5, 100);
+        light2.position.set(-5, -5, 5);
+        scene.add(light2);
+        
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+        scene.add(ambientLight);
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Rotate entire group
+            nailGroup.rotation.z += 0.005;
+            nailGroup.rotation.x += 0.002;
+            
+            // Individual nail movements (bobbing)
+            nails.forEach((nail, index) => {
+                nail.position.y = nail.userData.baseY + Math.sin(Date.now() * nail.userData.speed) * 0.3;
+                nail.rotation.x += 0.01;
+                nail.rotation.y += 0.01;
+            });
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / 600;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, 600);
+        });
+
+        // Analytics tracking
+        document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.gtag) {
+                    gtag('event', 'phone_click', { 'company': 'COCO Nails Bar' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
